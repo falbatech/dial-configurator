@@ -36,7 +36,7 @@
       profilesHint: "Make DIAL FT work with any program. Each profile has up to 4 modes (tap the screen to switch to the next one, double tap to go back). For every mode choose what turning <b>left</b> and <b>right</b> does. Click a key field and press the shortcut on your keyboard. <b>Ctrl/Cmd</b> is sent as Cmd on Mac and Ctrl on Windows (set \"Computer\" above). Profiles appear on the CUSTOM page.",
       profile: "Profile", name: "Name (12)", icon: "Icon", color: "Color", program: "Program (for auto profile, optional)",
       programPh: "e.g. com.apple.Safari or chrome.exe", modeName: "Mode name", left: "Turn left", right: "Turn right", addMode: "+ Add mode",
-      removeMode: "Remove mode", tap: "Action (dial click; with one mode also a tap):", clickKeys: "click & press keys", pressKeys: "press keys…", keyNo: "key not supported",
+      removeMode: "Remove mode", tap: "Action (dial click; with one mode also a tap):", clickKeys: "click & press keys", pressKeys: "press keys…", keyNo: "key not supported", pomoKeysT: "Pomodoro shortcuts", pomoKeysHint: "The DIAL sends a shortcut when focus time starts or resumes, and another when it ends, pauses or is reset. For example, turn a Focus mode on and off on the computer.", pomoOn: "When focus starts:", pomoOff: "When focus ends:", winT: "Add the Windows key (Win) to the shortcut. Windows blocks Win shortcuts in the browser, so record the rest (e.g. Alt+K) and click Win.",
       notches: "notches", none: "—",
       actNone: "Nothing", actKey: "Key", actMedia: "Media", actWheel: "Scroll ↕", actPan: "Scroll ↔",
       actDelay: "Pause", actText: "Type text", actNext: "Next mode", actPrev: "Previous mode", ms: "ms",
@@ -84,7 +84,7 @@
       profilesHint: "DIAL FT może współpracować z dowolnym programem. Każdy profil ma do 4 trybów (tapnięcie ekranu przełącza na następny, podwójne tapnięcie wraca). Dla każdego trybu wybierz, co robi obrót w <b>lewo</b> i w <b>prawo</b>. Kliknij pole klawisza i naciśnij skrót na klawiaturze. <b>Ctrl/Cmd</b> jest wysyłane jako Cmd na Macu i Ctrl w Windows (ustawienie „Komputer” wyżej). Profile pojawiają się na stronie CUSTOM.",
       profile: "Profil", name: "Nazwa (12)", icon: "Ikona", color: "Kolor", program: "Program (do automatycznego profilu, opcjonalnie)",
       programPh: "np. com.apple.Safari albo chrome.exe", modeName: "Nazwa trybu", left: "Obrót w lewo", right: "Obrót w prawo", addMode: "+ Dodaj tryb",
-      removeMode: "Usuń tryb", tap: "Akcja (klik pokrętła; przy jednym trybie też tapnięcie):", clickKeys: "kliknij i naciśnij skrót", pressKeys: "naciśnij klawisze…", keyNo: "klawisz nieobsługiwany",
+      removeMode: "Usuń tryb", tap: "Akcja (klik pokrętła; przy jednym trybie też tapnięcie):", clickKeys: "kliknij i naciśnij skrót", pressKeys: "naciśnij klawisze…", keyNo: "klawisz nieobsługiwany", pomoKeysT: "Skróty Pomodoro", pomoKeysHint: "DIAL wysyła skrót, gdy czas skupienia rusza lub jest wznawiany, i drugi, gdy się kończy, jest pauzowany albo resetowany. Na przykład włączenie i wyłączenie trybu skupienia na komputerze.", pomoOn: "Gdy skupienie rusza:", pomoOff: "Gdy skupienie się kończy:", winT: "Dodaj klawisz Windows (Win) do skrótu. Windows nie przepuszcza skrótów z Win do przeglądarki, więc nagraj resztę (np. Alt+K) i kliknij Win.",
       notches: "ząbki", none: "—",
       actNone: "Nic", actKey: "Klawisz", actMedia: "Multimedia", actWheel: "Kółko ↕", actPan: "Kółko ↔",
       actDelay: "Pauza", actText: "Wpisz tekst", actNext: "Następny tryb", actPrev: "Poprzedni tryb", ms: "ms",
@@ -309,6 +309,10 @@
               <label class="switch"><input id="s_standup" type="checkbox">${L.standup}</label>
               <label class="switch" id="s_pcSound_w"><input id="s_pcSound" type="checkbox">${L.pcSound}</label>
               <label class="switch"><input id="s_scrollInv" type="checkbox">${L.inv}</label>
+            </div>
+            <div id="pomoKeys" class="hidden" style="margin-top:16px"><b>${L.pomoKeysT}</b><p class="hint">${L.pomoKeysHint}</p>
+              <div class="field">${L.pomoOn}<div id="s_pomoOn"></div></div>
+              <div class="field" style="margin-top:8px">${L.pomoOff}<div id="s_pomoOff"></div></div>
             </div></section>
           <section id="midisec" class="hidden"><h2>${L.midiT}</h2><p class="hint">${L.midiHint}</p>
             <div class="grid">
@@ -563,6 +567,9 @@
       for (const k of ["autoSwitch", "clock", "standup", "scrollInv"]) $("s_" + k).checked = !!s[k];
       $("s_pcSound_w").classList.toggle("hidden", s.pcSound == null);
       $("s_pcSound").checked = !!s.pcSound;
+      $("pomoKeys").classList.toggle("hidden", s.pomoOn == null);
+      if (s.pomoOn != null) for (const k of ["pomoOn", "pomoOff"])
+        $("s_" + k).replaceChildren(this.actEditor(s[k], v => { this.cfg.settings[k] = v; this.markDirty(); }, null, true));
       $("s_bri_v").textContent = s.bri + "%"; $("s_rgbBri_v").textContent = s.rgbBri + "%";
       const hasMidi = s.midiCh != null;
       $("midisec").classList.toggle("hidden", !hasMidi);
@@ -746,12 +753,12 @@
       const k = a[2] > 32 && a[2] < 127 ? String.fromCharCode(a[2]).toUpperCase() : (KEYNAME[a[2]] || "key " + a[2]);
       return (mods.length ? mods.join("+") + "+" : "") + (a[2] ? k : "?");
     }
-    actEditor(a, set, arrow) {
+    actEditor(a, set, arrow, basic) {   // basic: tylko skrot / media / scroll (np. skroty Pomodoro)
       const L = this.L, el = this.el.bind(this);
       a = a ? a.slice() : [0, 0, 0];
       const types = [[0, L.actNone], [1, L.actKey], [2, L.actMedia], [3, L.actWheel], [4, L.actPan]];
-      if (this.v2) types.push([5, L.actDelay], [6, L.actText], [7, L.actNext], [8, L.actPrev]);
-      if (this.cfg && this.cfg.settings && this.cfg.settings.midiCh != null) types.push([9, L.actMidiCc], [10, L.actMidiNote]);
+      if (this.v2 && !basic) types.push([5, L.actDelay], [6, L.actText], [7, L.actNext], [8, L.actPrev]);
+      if (!basic && this.cfg && this.cfg.settings && this.cfg.settings.midiCh != null) types.push([9, L.actMidiCc], [10, L.actMidiNote]);
       const wrap = el("div", { class: "act" });
       const type = el("select", { onchange: () => { const t = +type.value; a = [t, 0, t === 2 ? MEDIA_CODES[0] : (t === 3 || t === 4 ? 1 : (t === 5 ? 100 : (t === 9 ? 20 * 128 + 127 : (t === 10 ? 60 * 128 + 100 : 0))))]; set(a); fill(); } },
         ...types.map(([v, n]) => el("option", { value: v, selected: v === a[0] }, n)));
@@ -779,7 +786,10 @@
             a = [1, m, code]; set(a);
             rec.classList.remove("listening"); rec.textContent = this.actLabel(a); rec.blur();
           });
-          body.append(rec);
+          const win = el("span", { class: "rec" + (a[1] & 16 ? " listening" : ""), style: "flex:none", title: L.winT },
+            "Win");
+          win.addEventListener("click", () => { a = [1, a[1] ^ 16, a[2]]; set(a); win.classList.toggle("listening", !!(a[1] & 16)); rec.textContent = this.actLabel(a) || L.clickKeys; });
+          body.append(rec, win);
         } else if (a[0] === 2) {
           body.append(el("select", { style: "flex:1", onchange: e => { a = [2, 0, +e.target.value]; set(a); } },
             ...MEDIA_CODES.map((v, i) => el("option", { value: v, selected: v === a[2] }, L.media[i]))));
@@ -851,7 +861,7 @@
     }
 
     loadDemo() {   // podglad bez urzadzenia (atrybut demo)
-      this.cfg = this.normalize({ fw: "DFTv1.5 (demo)", cfgv: 2, maxSteps: 6, settings: { theme: 7, host: 1, bri: 80, scrollInv: false, rgbMode: 1, rgbBri: 60, break: 5, focus: 25, autoSwitch: true, clock: true, standup: true, pcSound: true, midiCh: 1, midiCcA: 20, midiCcB: 21, midiRel: false, midiClickNote: true, midiNote: 60, midiSens: 1 },
+      this.cfg = this.normalize({ fw: "DFTv1.5 (demo)", cfgv: 2, maxSteps: 6, settings: { theme: 7, host: 1, bri: 80, scrollInv: false, rgbMode: 1, rgbBri: 60, break: 5, focus: 25, autoSwitch: true, clock: true, standup: true, pcSound: true, midiCh: 1, midiCcA: 20, midiCcB: 21, midiRel: false, midiClickNote: true, midiNote: 60, midiSens: 1, pomoOn: [0, 0, 0], pomoOff: [0, 0, 0] },
         themes: ["Ocean", "Amber", "Mint", "Violet", "Rose", "Mono", "Color", "FalbaTech"], rgbModes: ["Off", "Follow", "Ambient", "Breathe", "Rainbow"],
         pages: ["EVERYDAY", "CREATIVE", "DESIGN", "SYSTEM", "CUSTOM", "CUSTOM 2"],
         apps: [{ i: 0, name: "Pomodoro", page: 0, hidden: 0 }, { i: 1, name: "Smart Scroll", page: 0, hidden: 0 }, { i: 2, name: "Volume", page: 0, hidden: 0 }, { i: 4, name: "Spotify", page: 0, hidden: 0 },
