@@ -36,7 +36,7 @@
       profilesHint: "Make DIAL FT work with any program. Each profile has up to 4 modes (tap the screen to switch to the next one, double tap to go back). For every mode choose what turning <b>left</b> and <b>right</b> does. Click a key field and press the shortcut on your keyboard. <b>Ctrl/Cmd</b> is sent as Cmd on Mac and Ctrl on Windows (set \"Computer\" above). Profiles appear on the CUSTOM page.",
       profile: "Profile", name: "Name (12)", icon: "Icon", color: "Color", program: "Program (for auto profile, optional)",
       programPh: "e.g. com.apple.Safari or chrome.exe", modeName: "Mode name", left: "Turn left", right: "Turn right", addMode: "+ Add mode",
-      removeMode: "Remove mode", tap: "Action (dial click; with one mode also a tap):", clickKeys: "click & press keys", pressKeys: "press keys…", keyNo: "key not supported", pomoKeysT: "Pomodoro shortcuts", pomoKeysHint: "The DIAL sends a shortcut when focus time starts or resumes, and another when it ends, pauses or is reset. For example, turn a Focus mode on and off on the computer.", pomoOn: "When focus starts:", pomoOff: "When focus ends:", winT: "Add the Windows key (Win) to the shortcut. Windows blocks Win shortcuts in the browser, so record the rest (e.g. Alt+K) and click Win.",
+      removeMode: "Remove mode", tap: "Action (dial click; with one mode also a tap):", clickKeys: "click & press keys", pressKeys: "press keys…", keyNo: "key not supported", newsT: "What’s new", newsOk: "OK, got it", pomoKeysT: "Pomodoro shortcuts", pomoKeysHint: "The DIAL sends a shortcut when focus time starts or resumes, and another when it ends, pauses or is reset. For example, turn a Focus mode on and off on the computer.", pomoOn: "When focus starts:", pomoOff: "When focus ends:", winT: "Add the Windows key (Win) to the shortcut. Windows blocks Win shortcuts in the browser, so record the rest (e.g. Alt+K) and click Win.",
       notches: "notches", none: "—",
       actNone: "Nothing", actKey: "Key", actMedia: "Media", actWheel: "Scroll ↕", actPan: "Scroll ↔",
       actDelay: "Pause", actText: "Type text", actNext: "Next mode", actPrev: "Previous mode", ms: "ms",
@@ -84,7 +84,7 @@
       profilesHint: "DIAL FT może współpracować z dowolnym programem. Każdy profil ma do 4 trybów (tapnięcie ekranu przełącza na następny, podwójne tapnięcie wraca). Dla każdego trybu wybierz, co robi obrót w <b>lewo</b> i w <b>prawo</b>. Kliknij pole klawisza i naciśnij skrót na klawiaturze. <b>Ctrl/Cmd</b> jest wysyłane jako Cmd na Macu i Ctrl w Windows (ustawienie „Komputer” wyżej). Profile pojawiają się na stronie CUSTOM.",
       profile: "Profil", name: "Nazwa (12)", icon: "Ikona", color: "Kolor", program: "Program (do automatycznego profilu, opcjonalnie)",
       programPh: "np. com.apple.Safari albo chrome.exe", modeName: "Nazwa trybu", left: "Obrót w lewo", right: "Obrót w prawo", addMode: "+ Dodaj tryb",
-      removeMode: "Usuń tryb", tap: "Akcja (klik pokrętła; przy jednym trybie też tapnięcie):", clickKeys: "kliknij i naciśnij skrót", pressKeys: "naciśnij klawisze…", keyNo: "klawisz nieobsługiwany", pomoKeysT: "Skróty Pomodoro", pomoKeysHint: "DIAL wysyła skrót, gdy czas skupienia rusza lub jest wznawiany, i drugi, gdy się kończy, jest pauzowany albo resetowany. Na przykład włączenie i wyłączenie trybu skupienia na komputerze.", pomoOn: "Gdy skupienie rusza:", pomoOff: "Gdy skupienie się kończy:", winT: "Dodaj klawisz Windows (Win) do skrótu. Windows nie przepuszcza skrótów z Win do przeglądarki, więc nagraj resztę (np. Alt+K) i kliknij Win.",
+      removeMode: "Usuń tryb", tap: "Akcja (klik pokrętła; przy jednym trybie też tapnięcie):", clickKeys: "kliknij i naciśnij skrót", pressKeys: "naciśnij klawisze…", keyNo: "klawisz nieobsługiwany", newsT: "Co nowego", newsOk: "OK, rozumiem", pomoKeysT: "Skróty Pomodoro", pomoKeysHint: "DIAL wysyła skrót, gdy czas skupienia rusza lub jest wznawiany, i drugi, gdy się kończy, jest pauzowany albo resetowany. Na przykład włączenie i wyłączenie trybu skupienia na komputerze.", pomoOn: "Gdy skupienie rusza:", pomoOff: "Gdy skupienie się kończy:", winT: "Dodaj klawisz Windows (Win) do skrótu. Windows nie przepuszcza skrótów z Win do przeglądarki, więc nagraj resztę (np. Alt+K) i kliknij Win.",
       notches: "ząbki", none: "—",
       actNone: "Nic", actKey: "Klawisz", actMedia: "Multimedia", actWheel: "Kółko ↕", actPan: "Kółko ↔",
       actDelay: "Pauza", actText: "Wpisz tekst", actNext: "Następny tryb", actPrev: "Poprzedni tryb", ms: "ms",
@@ -114,6 +114,15 @@
     },
   };
   const MEDIA_CODES = [0xCD, 0xB5, 0xB6, 0xE9, 0xEA, 0xE2, 0x6F, 0x70];
+  // "Co nowego": najnowsze na gorze. Ramka pokazuje sie, gdy jest wpis nowszy niz ostatnio zamkniety (localStorage), max 60 dni wstecz.
+  const NEWS = [
+    { d: "2026-12-10", en: "Developer templates: <b>VS Code DEV</b> (build, test, debug, run) and <b>Git</b> (stage, commit, push). Your own profiles → Start from template.",
+      pl: "Szablony dla programistów: <b>VS Code DEV</b> (build, test, debug, run) i <b>Git</b> (stage, commit, push). Twoje profile → Zacznij od szablonu." },
+    { d: "2026-12-08", en: "<b>Pomodoro shortcuts</b> (firmware DFTv1.6.3): DIAL can send a shortcut when focus starts and when it ends, e.g. to turn a Focus mode on and off. General → Pomodoro shortcuts.",
+      pl: "<b>Skróty Pomodoro</b> (firmware DFTv1.6.3): DIAL może wysłać skrót na start i koniec skupienia, np. żeby włączać i wyłączać tryb skupienia. General → Skróty Pomodoro." },
+    { d: "2026-12-08", en: "<b>Win button</b> next to the shortcut field: add the Windows key to any shortcut (e.g. Win+Alt+K to mute the microphone).",
+      pl: "<b>Przycisk Win</b> obok pola skrótu: dodaje klawisz Windows do skrótu (np. Win+Alt+K, wyciszenie mikrofonu)." },
+  ];
   // szablony profili (kroki [typ, modyfikatory, kod]); M = Ctrl/Cmd wg ustawienia "Komputer"
   const K = (code, m = 0) => [[1, m, code]], M = 1, SH = 2, AL = 4;
   const LEFT = 0xD8, RIGHT = 0xD7, UP = 0xDA, DOWN = 0xD9, TAB = 0xB3, PGUP = 0xD3, PGDN = 0xD6, SPACE = 32;
@@ -302,6 +311,7 @@
         <div class="top"><div class="logo"></div><div><h1>${L.title}</h1><div class="sub">${L.sub}</div></div>
           <div class="grow"></div><span id="status" class="status">${L.notConnected}</span><button id="connect">${L.connect}</button></div>
         <section id="updbanner" class="warnbox hidden"><p style="margin:0"><b id="updtxt"></b> <button id="updgo">${L.updGo}</button></p><p class="hint" style="margin:6px 0 0;color:inherit">${L.updHow}</p></section>
+        <section id="news" class="hidden"><h2>${L.newsT}</h2><ul id="newslist" style="margin:6px 0 10px;padding-left:20px"></ul><button id="newsok" class="ghost small">${L.newsOk}</button></section>
         <section id="nosupport" class="warnbox hidden"><h2>${L.noSupportT}</h2><p class="hint" style="color:inherit">${L.noSupport}</p></section>
         <section id="intro"><h2>${L.introT}</h2><p class="hint">${L.intro}</p></section>
         <div id="ui" class="hidden">
@@ -384,7 +394,18 @@
         fetch(manifest).then(r => r.json()).then(m => { this.fwLatest = m.version; this.$("fwinfo").textContent = L.available + " " + m.version; this.updBanner(); }).catch(() => {});
         this.$("updgo").addEventListener("click", () => this.$("updsec").scrollIntoView({ behavior: "smooth" }));
       }
+      this.showNews();
       if (this.hasAttribute("demo")) this.loadDemo();
+    }
+    showNews() {
+      const KEY = "dialft_news_seen", L = this.L, lang = L === I18N.pl ? "pl" : "en";
+      let seen = ""; try { seen = localStorage.getItem(KEY) || ""; } catch (e) {}
+      const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+      const items = NEWS.filter(n => n.d > seen && n.d >= cut);
+      if (!items.length) return;
+      this.$("newslist").innerHTML = items.map(n => `<li style="margin-bottom:4px"><span class="muted">${n.d}</span> ${n[lang]}</li>`).join("");
+      this.$("news").classList.remove("hidden");
+      this.$("newsok").addEventListener("click", () => { try { localStorage.setItem(KEY, NEWS[0].d); } catch (e) {} this.$("news").classList.add("hidden"); });
     }
     setStatus(txt, cls = "") { const s = this.$("status"); s.textContent = txt; s.className = "status " + cls; }
 
