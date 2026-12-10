@@ -120,6 +120,8 @@
   // szablony profili (kroki [typ, modyfikatory, kod]); M = Ctrl/Cmd wg ustawienia "Komputer"
   const K = (code, m = 0) => [[1, m, code]], M = 1, SH = 2, AL = 4;
   const LEFT = 0xD8, RIGHT = 0xD7, UP = 0xDA, DOWN = 0xD9, TAB = 0xB3, PGUP = 0xD3, PGDN = 0xD6, SPACE = 32;
+  const ENTER = 0xB0, F5 = 0xC6, F8 = 0xC9, F10 = 0xCB, F11 = 0xCC;
+  const PAL = i => [[1, M | SH, 112], [5, 0, 350], [6, 0, i], [5, 0, 200], [1, 0, ENTER]];   // paleta komend + tekst i + Enter
   const TEMPLATES = [
     { name: "Browser", icon: 13, color: "#4285f4", app: "com.google.Chrome", modes: [
       { name: "TABS", l: K(TAB, M | SH), r: K(TAB, M), tap: K(116, M) },
@@ -155,6 +157,16 @@
       { name: "LINES", l: K(UP, AL), r: K(DOWN, AL), tap: K(47, M) },
       { name: "ZOOM", l: K(45, M), r: K(61, M), tap: K(98, M) },
       { name: "HISTORY", l: K(122, M), r: K(122, M | SH), tap: K(115, M) }] },
+    // Dla programistow (VS Code, Cursor, Windsurf): domyslne skroty VS Code; komendy bez skrotu przez palete (Cmd/Ctrl+Shift+P + tekst + Enter)
+    { name: "VS Code DEV", icon: 24, color: "#007acc", app: "com.microsoft.VSCode", texts: ["Run Test Task", "Run Without Debugging"], modes: [
+      { name: "BUILD", l: K(F8, SH), r: K(F8), tap: K(98, M | SH) },
+      { name: "TEST", l: K(F8, SH), r: K(F8), tap: PAL(0) },
+      { name: "DEBUG", l: K(F11, SH), r: K(F10), tap: K(F5) },
+      { name: "RUN", l: K(F5, SH), r: K(F5, M | SH), tap: PAL(1) }] },
+    { name: "Git", icon: 9, color: "#f05033", app: "", texts: ["Git: Stage All Changes", "Git: Push"], modes: [
+      { name: "STAGE", l: K(F5, SH | AL), r: K(F5, AL), tap: PAL(0) },
+      { name: "COMMIT", l: K(103, 8 | SH), r: K(103, 8 | SH), tap: K(ENTER, M) },
+      { name: "PUSH", tap: PAL(1) }] },
     // CamBam (CAM do frezarek CNC, Windows): zawsze Ctrl (8), PgUp/PgDn zoom, strzalki pan, Home reset widoku
     { name: "CamBam (CNC)", icon: 18, color: "#f5a623", app: "CamBam", modes: [
       { name: "ZOOM", l: K(PGUP), r: K(PGDN), tap: K(0xD2) },
