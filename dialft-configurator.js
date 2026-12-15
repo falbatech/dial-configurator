@@ -36,7 +36,7 @@
       profilesHint: "Make DIAL FT work with any program. Each profile has up to 4 modes (tap the screen to switch to the next one, double tap to go back). For every mode choose what turning <b>left</b> and <b>right</b> does. Click a key field and press the shortcut on your keyboard. <b>Ctrl/Cmd</b> is sent as Cmd on Mac and Ctrl on Windows (set \"Computer\" above). Profiles appear on the CUSTOM page.",
       profile: "Profile", name: "Name (12)", icon: "Icon", color: "Color", program: "Program (for auto profile, optional)",
       programPh: "e.g. com.apple.Safari or chrome.exe", modeName: "Mode name", left: "Turn left", right: "Turn right", addMode: "+ Add mode",
-      removeMode: "Remove mode", tap: "Action (dial click; with one mode also a tap):", clickKeys: "click & press keys", pressKeys: "press keys…", keyNo: "key not supported", newsT: "What’s new", newsOk: "OK, got it", pomoKeysT: "Pomodoro shortcuts", pomoKeysHint: "The DIAL sends a shortcut when focus time starts or resumes, and another when it ends, pauses or is reset. For example, turn a Focus mode on and off on the computer.", pomoOn: "When focus starts:", pomoOff: "When focus ends:", winT: "Add the Windows key (Win) to the shortcut. Windows blocks Win shortcuts in the browser, so record the rest (e.g. Alt+K) and click Win.",
+      removeMode: "Remove mode", tap: "Action (dial click; with one mode also a tap):", clickKeys: "click & press keys", pressKeys: "press keys…", keyNo: "key not supported", newsT: "What’s new", clkT: "Clock face: weather, meetings, Christmas", clkHint: "Shown on the clock when DIAL is idle. Weather and meetings need DIAL FT Helper running on the computer.", wxCity: "Weather: city", wxPh: "e.g. Berlin", wxGo: "Search", wxUnit: "Temperature", wxNow: "Weather for:", wxNone: "Weather is off. Search for your city to turn it on.", wxOff: "Turn off", wxMiss: "City not found.", wxErr: "Search failed. Check the internet connection and try again.", wxSrc: "Forecast and city data", meet: "Next meeting from the calendar", meet0: "Off", meet1: "Show on the clock", meetN: "Remind # min before", meetHint: "macOS: the Calendar app, including Outlook, Exchange, Google and iCloud accounts added in System Settings (macOS asks for permission). Windows: classic Outlook, while it is running. Not available on Linux or with the new Outlook for Windows.", xmas: "Christmas tree instead of the clock (December 1 to January 6). Turn the dial to change the lights, click to close.", newsOk: "OK, got it", pomoKeysT: "Pomodoro shortcuts", pomoKeysHint: "The DIAL sends a shortcut when focus time starts or resumes, and another when it ends, pauses or is reset. For example, turn a Focus mode on and off on the computer.", pomoOn: "When focus starts:", pomoOff: "When focus ends:", winT: "Add the Windows key (Win) to the shortcut. Windows blocks Win shortcuts in the browser, so record the rest (e.g. Alt+K) and click Win.",
       notches: "notches", none: "—",
       actNone: "Nothing", actKey: "Key", actMedia: "Media", actWheel: "Scroll ↕", actPan: "Scroll ↔",
       actDelay: "Pause", actText: "Type text", actNext: "Next mode", actPrev: "Previous mode", ms: "ms",
@@ -58,7 +58,7 @@
       upd3: "When it says it is done, unplug and plug in DIAL FT again.",
       prepare: "1. Prepare", install: "Install update", available: "Available:", prepared: "DIAL FT is in update mode. Now click 2. Install update.",
       cancelled: "Cancelled.",
-      helperT: "DIAL FT Helper (optional)", helperNew: "New Helper version (macOS 1.8.0, Linux 1.3.1): on macOS click a Claude or Codex notification to open the app it came from. Also automatic profile switching on the newest macOS, and firmware updates with the Helper running. If you already use the Helper, download and install it again.", helperHint: "A small background program that adds automatic profile when you switch apps, Spotify cover art and song title, and the clock. Everything else works without it.",
+      helperT: "DIAL FT Helper (optional)", helperNew: "New Helper version (macOS 1.9.0, Windows 1.2, Linux 1.4.0): weather on the clock, and your next meeting on macOS and Windows. On macOS click a Claude or Codex notification to open the app it came from. Also automatic profile switching on the newest macOS, and firmware updates with the Helper running. If you already use the Helper, download and install it again.", helperHint: "A small background program that adds automatic profile when you switch apps, Spotify cover art and song title, and the clock. Everything else works without it.",
       download: "Download for macOS", downloadWin: "Download for Windows", downloadLinux: "Download for Linux (Ubuntu, Mint, Debian)", helperHow: "macOS: open the file and double-click DIAL FT Helper - it installs itself (if macOS says it cannot verify the app: System Settings → Privacy & Security → Open Anyway). Windows: run the installer (if Windows SmartScreen appears: More info → Run anyway). Linux: double-click the .deb file and click Install.", linuxOther: "Other Linux distributions (.zip)", guideT: "User guide", guideHint: "Controls, every profile, the configurator, updates and troubleshooting.",
       noChanges: "All changes saved", unsaved: "Unsaved changes", undo: "Undo", save: "Save to DIAL FT",
       icons: ["Speaker", "Arrows", "Color wheels", "Chip", "Timer", "Sliders", "Brush", "Photo", "Media", "Arrows (horizontal)", "Pixel grid", "Spotify", "Microphone", "Monitor", "Film", "Clapper", "Figma dots", "Orbit", "Cube", "Star", "MIDI", "Hourglass", "Stopwatch", "Claude", "Codex (terminal)", "Panels (herdr)", "Tiled windows", "Video camera (iMovie)"],
@@ -84,7 +84,7 @@
       profilesHint: "DIAL FT może współpracować z dowolnym programem. Każdy profil ma do 4 trybów (tapnięcie ekranu przełącza na następny, podwójne tapnięcie wraca). Dla każdego trybu wybierz, co robi obrót w <b>lewo</b> i w <b>prawo</b>. Kliknij pole klawisza i naciśnij skrót na klawiaturze. <b>Ctrl/Cmd</b> jest wysyłane jako Cmd na Macu i Ctrl w Windows (ustawienie „Komputer” wyżej). Profile pojawiają się na stronie CUSTOM.",
       profile: "Profil", name: "Nazwa (12)", icon: "Ikona", color: "Kolor", program: "Program (do automatycznego profilu, opcjonalnie)",
       programPh: "np. com.apple.Safari albo chrome.exe", modeName: "Nazwa trybu", left: "Obrót w lewo", right: "Obrót w prawo", addMode: "+ Dodaj tryb",
-      removeMode: "Usuń tryb", tap: "Akcja (klik pokrętła; przy jednym trybie też tapnięcie):", clickKeys: "kliknij i naciśnij skrót", pressKeys: "naciśnij klawisze…", keyNo: "klawisz nieobsługiwany", newsT: "Co nowego", newsOk: "OK, rozumiem", pomoKeysT: "Skróty Pomodoro", pomoKeysHint: "DIAL wysyła skrót, gdy czas skupienia rusza lub jest wznawiany, i drugi, gdy się kończy, jest pauzowany albo resetowany. Na przykład włączenie i wyłączenie trybu skupienia na komputerze.", pomoOn: "Gdy skupienie rusza:", pomoOff: "Gdy skupienie się kończy:", winT: "Dodaj klawisz Windows (Win) do skrótu. Windows nie przepuszcza skrótów z Win do przeglądarki, więc nagraj resztę (np. Alt+K) i kliknij Win.",
+      removeMode: "Usuń tryb", tap: "Akcja (klik pokrętła; przy jednym trybie też tapnięcie):", clickKeys: "kliknij i naciśnij skrót", pressKeys: "naciśnij klawisze…", keyNo: "klawisz nieobsługiwany", newsT: "Co nowego", clkT: "Tarcza zegara: pogoda, spotkania, święta", clkHint: "Widoczne na zegarze, gdy DIAL jest w spoczynku. Pogoda i spotkania wymagają programu DIAL FT Helper na komputerze.", wxCity: "Pogoda: miasto", wxPh: "np. Warszawa", wxGo: "Szukaj", wxUnit: "Temperatura", wxNow: "Pogoda dla:", wxNone: "Pogoda jest wyłączona. Wyszukaj swoje miasto, żeby ją włączyć.", wxOff: "Wyłącz", wxMiss: "Nie znaleziono miasta.", wxErr: "Wyszukiwanie nie powiodło się. Sprawdź internet i spróbuj ponownie.", wxSrc: "Dane pogodowe i miasta", meet: "Najbliższe spotkanie z kalendarza", meet0: "Wyłączone", meet1: "Pokazuj na zegarze", meetN: "Przypomnij # min wcześniej", meetHint: "macOS: aplikacja Kalendarz, także konta Outlook, Exchange, Google i iCloud dodane w Ustawieniach systemowych (macOS zapyta o zgodę). Windows: klasyczny Outlook, gdy jest uruchomiony. Niedostępne na Linuksie i w nowym Outlooku dla Windows.", xmas: "Choinka zamiast zegara (od 1 grudnia do 6 stycznia). Obrót zmienia kolory lampek, klik zamyka.", newsOk: "OK, rozumiem", pomoKeysT: "Skróty Pomodoro", pomoKeysHint: "DIAL wysyła skrót, gdy czas skupienia rusza lub jest wznawiany, i drugi, gdy się kończy, jest pauzowany albo resetowany. Na przykład włączenie i wyłączenie trybu skupienia na komputerze.", pomoOn: "Gdy skupienie rusza:", pomoOff: "Gdy skupienie się kończy:", winT: "Dodaj klawisz Windows (Win) do skrótu. Windows nie przepuszcza skrótów z Win do przeglądarki, więc nagraj resztę (np. Alt+K) i kliknij Win.",
       notches: "ząbki", none: "—",
       actNone: "Nic", actKey: "Klawisz", actMedia: "Multimedia", actWheel: "Kółko ↕", actPan: "Kółko ↔",
       actDelay: "Pauza", actText: "Wpisz tekst", actNext: "Następny tryb", actPrev: "Poprzedni tryb", ms: "ms",
@@ -106,7 +106,7 @@
       upd3: "Po komunikacie o zakończeniu odłącz i podłącz DIAL FT.",
       prepare: "1. Przygotuj", install: "Zainstaluj aktualizację", available: "Dostępna:", prepared: "DIAL FT jest w trybie aktualizacji. Kliknij 2. Zainstaluj aktualizację.",
       cancelled: "Anulowano.",
-      helperT: "DIAL FT Helper (opcjonalny)", helperNew: "Nowa wersja Helpera (macOS 1.8.0, Linux 1.3.1): na macOS kliknięcie powiadomienia Claude lub Codex otwiera aplikację, z której przyszło. Do tego automatyczna zmiana profilu na najnowszym macOS i aktualizacja firmware przy włączonym Helperze. Jeśli już używasz Helpera, pobierz go i zainstaluj ponownie.", helperHint: "Mały program w tle: automatyczna zmiana profilu przy przełączaniu aplikacji, okładki i tytuły Spotify oraz zegar. Wszystko inne działa bez niego.",
+      helperT: "DIAL FT Helper (opcjonalny)", helperNew: "Nowa wersja Helpera (macOS 1.9.0, Windows 1.2, Linux 1.4.0): pogoda na zegarze, a na macOS i Windows także najbliższe spotkanie. Na macOS kliknięcie powiadomienia Claude lub Codex otwiera aplikację, z której przyszło. Do tego automatyczna zmiana profilu na najnowszym macOS i aktualizacja firmware przy włączonym Helperze. Jeśli już używasz Helpera, pobierz go i zainstaluj ponownie.", helperHint: "Mały program w tle: automatyczna zmiana profilu przy przełączaniu aplikacji, okładki i tytuły Spotify oraz zegar. Wszystko inne działa bez niego.",
       download: "Pobierz na macOS", downloadWin: "Pobierz na Windows", downloadLinux: "Pobierz na Linux (Ubuntu, Mint, Debian)", helperHow: "macOS: otwórz plik i kliknij dwa razy DIAL FT Helper - sam się zainstaluje (jeśli macOS napisze, że nie może zweryfikować aplikacji: Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to). Windows: uruchom instalator (jeśli pojawi się filtr SmartScreen: Więcej informacji → Uruchom mimo to). Linux: kliknij dwa razy plik .deb i wybierz Zainstaluj.", linuxOther: "Inne dystrybucje Linuksa (.zip)", guideT: "Instrukcja obsługi", guideHint: "Sterowanie, wszystkie profile, konfigurator, aktualizacje i rozwiązywanie problemów.",
       noChanges: "Wszystko zapisane", unsaved: "Niezapisane zmiany", undo: "Cofnij", save: "Zapisz w DIAL FT",
       icons: ["Głośnik", "Strzałki", "Koła kolorów", "Układ scalony", "Minutnik", "Suwaki", "Pędzel", "Zdjęcie", "Multimedia", "Strzałki (poziomo)", "Siatka pikseli", "Spotify", "Mikrofon", "Monitor", "Taśma filmowa", "Klaps", "Kropki Figma", "Orbita", "Sześcian", "Gwiazda", "MIDI", "Klepsydra", "Stoper", "Claude", "Codex (terminal)", "Panele (herdr)", "Okna kafelkami", "Kamera (iMovie)"],
@@ -116,6 +116,8 @@
   const MEDIA_CODES = [0xCD, 0xB5, 0xB6, 0xE9, 0xEA, 0xE2, 0x6F, 0x70];
   // "Co nowego": najnowsze na gorze. Ramka pokazuje sie, gdy jest wpis nowszy niz ostatnio zamkniety (localStorage), max 60 dni wstecz.
   const NEWS = [
+    { d: "2026-12-16", en: "<b>Firmware DFTv1.7</b>: weather and your next meeting on the clock, plus a Christmas tree with lights you change by turning the dial. Update DIAL FT, install the new Helper, then open General → Clock face.",
+      pl: "<b>Firmware DFTv1.7</b>: pogoda i najbliższe spotkanie na zegarze oraz choinka z lampkami, których kolory zmieniasz pokrętłem. Zaktualizuj DIAL FT, zainstaluj nowego Helpera i otwórz General → Tarcza zegara." },
     { d: "2026-12-15", en: "<b>DIAL FT Helper 1.8.0 for macOS</b>: click a Claude or Codex notification to go straight to the app it came from. Download the Helper again, open it and allow notifications.",
       pl: "<b>DIAL FT Helper 1.8.0 dla macOS</b>: kliknięcie powiadomienia Claude lub Codex przenosi od razu do aplikacji, z której przyszło. Pobierz Helpera ponownie, otwórz go i zezwól na powiadomienia." },
     { d: "2026-12-10", en: "Developer templates: <b>VS Code DEV</b> (build, test, debug, run) and <b>Git</b> (stage, commit, push). Your own profiles → Start from template.",
@@ -333,6 +335,18 @@
               <label class="switch"><input id="s_standup" type="checkbox">${L.standup}</label>
               <label class="switch" id="s_pcSound_w"><input id="s_pcSound" type="checkbox">${L.pcSound}</label>
               <label class="switch"><input id="s_scrollInv" type="checkbox">${L.inv}</label>
+            </div>
+            <div id="clockSec" class="hidden" style="margin-top:16px"><b>${L.clkT}</b><p class="hint">${L.clkHint}</p>
+              <div class="grid">
+                <label class="field">${L.wxCity}<span style="display:flex;gap:6px"><input id="s_wxQ" type="text" maxlength="60" placeholder="${L.wxPh}" style="flex:1;min-width:0"><button id="s_wxGo" class="ghost small">${L.wxGo}</button></span></label>
+                <label class="field">${L.wxUnit}<select id="s_wxF"><option value="0">°C</option><option value="1">°F</option></select></label>
+                <label class="field">${L.meet}<select id="s_meet"><option value="0">${L.meet0}</option><option value="1">${L.meet1}</option><option value="5">${L.meetN.replace("#", 5)}</option><option value="10">${L.meetN.replace("#", 10)}</option><option value="15">${L.meetN.replace("#", 15)}</option></select></label>
+              </div>
+              <div id="s_wxList" class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"></div>
+              <p class="hint" style="margin:8px 0 0"><span id="s_wxNow"></span> <button id="s_wxOff" class="ghost small hidden">${L.wxOff}</button></p>
+              <p class="hint" style="margin:8px 0 12px">${L.meetHint}</p>
+              <label class="switch"><input id="s_xmas" type="checkbox">${L.xmas}</label>
+              <p class="hint" style="margin:10px 0 0;font-size:11px">${L.wxSrc}: <a href="https://www.met.no/en" target="_blank" rel="noopener" style="color:inherit">MET Norway</a> (CC BY 4.0), © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></p>
             </div>
             <div id="pomoKeys" class="hidden" style="margin-top:16px"><b>${L.pomoKeysT}</b><p class="hint">${L.pomoKeysHint}</p>
               <div class="field">${L.pomoOn}<div id="s_pomoOn"></div></div>
@@ -602,6 +616,12 @@
       for (const k of ["autoSwitch", "clock", "standup", "scrollInv"]) $("s_" + k).checked = !!s[k];
       $("s_pcSound_w").classList.toggle("hidden", s.pcSound == null);
       $("s_pcSound").checked = !!s.pcSound;
+      $("clockSec").classList.toggle("hidden", s.wxCity == null);
+      if (s.wxCity != null) {
+        $("s_wxF").value = s.wxF ? 1 : 0; $("s_meet").value = s.meet; $("s_xmas").checked = !!s.xmas;
+        $("s_wxNow").textContent = s.wxCity ? this.L.wxNow + " " + s.wxCity : this.L.wxNone;
+        $("s_wxOff").classList.toggle("hidden", !s.wxCity);
+      }
       $("pomoKeys").classList.toggle("hidden", s.pomoOn == null);
       if (s.pomoOn != null) for (const k of ["pomoOn", "pomoOff"])
         $("s_" + k).replaceChildren(this.actEditor(s[k], v => { this.cfg.settings[k] = v; this.markDirty(); }, null, true));
@@ -862,6 +882,30 @@
         this.$("m_" + k).addEventListener("input", e => { this.cfg.settings[k] = lim(e.target.value, lo, hi); this.markDirty(); });
       for (const k of ["midiRel", "midiClickNote"])
         this.$("m_" + k).addEventListener("input", e => { this.cfg.settings[k] = e.target.value === "1"; this.markDirty(); });
+      const setCity = (name, lat, lon) => {
+        // DIAL przechowuje do 47 bajtow nazwy; wspolrzedne zaokraglone do ok. 1 km
+        while (new TextEncoder().encode(name).length > 47) name = name.slice(0, -1);
+        Object.assign(this.cfg.settings, { wxCity: name, wxLat: Math.round(lat * 100), wxLon: Math.round(lon * 100) });
+        this.$("s_wxList").replaceChildren(); this.$("s_wxQ").value = ""; this.render(); this.markDirty();
+      };
+      const findCity = async () => {
+        const q = this.$("s_wxQ").value.trim(), out = this.$("s_wxList");
+        if (!q) return;
+        out.textContent = "...";
+        try {
+          const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&featureType=settlement&q=" + encodeURIComponent(q));
+          if (!r.ok) throw new Error(r.status);
+          const list = await r.json();
+          if (!list.length) { out.textContent = this.L.wxMiss; return; }
+          out.replaceChildren(...list.map(c => this.el("button", { class: "ghost small", onclick: () => setCity(c.name || q, +c.lat, +c.lon) }, c.display_name)));
+        } catch (e) { out.textContent = this.L.wxErr; }
+      };
+      this.$("s_wxGo").addEventListener("click", e => { e.preventDefault(); findCity(); });
+      this.$("s_wxQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); findCity(); } });
+      this.$("s_wxOff").addEventListener("click", () => setCity("", 0, 0));
+      this.$("s_wxF").addEventListener("change", e => { this.cfg.settings.wxF = e.target.value === "1"; this.markDirty(); });
+      this.$("s_xmas").addEventListener("change", e => { this.cfg.settings.xmas = e.target.checked; this.markDirty(); });
+      num("s_meet", "meet");
       for (const k of ["autoSwitch", "clock", "standup", "scrollInv", "pcSound"])
         this.$("s_" + k).addEventListener("change", e => { this.cfg.settings[k] = e.target.checked; this.markDirty(); });
     }
@@ -896,7 +940,7 @@
     }
 
     loadDemo() {   // podglad bez urzadzenia (atrybut demo)
-      this.cfg = this.normalize({ fw: "DFTv1.5 (demo)", cfgv: 2, maxSteps: 6, settings: { theme: 7, host: 1, bri: 80, scrollInv: false, rgbMode: 1, rgbBri: 60, break: 5, focus: 25, autoSwitch: true, clock: true, standup: true, pcSound: true, midiCh: 1, midiCcA: 20, midiCcB: 21, midiRel: false, midiClickNote: true, midiNote: 60, midiSens: 1, pomoOn: [0, 0, 0], pomoOff: [0, 0, 0] },
+      this.cfg = this.normalize({ fw: "DFTv1.5 (demo)", cfgv: 2, maxSteps: 6, settings: { theme: 7, host: 1, bri: 80, scrollInv: false, rgbMode: 1, rgbBri: 60, break: 5, focus: 25, autoSwitch: true, clock: true, standup: true, pcSound: true, midiCh: 1, midiCcA: 20, midiCcB: 21, midiRel: false, midiClickNote: true, midiNote: 60, midiSens: 1, pomoOn: [0, 0, 0], pomoOff: [0, 0, 0], xmas: true, wxCity: "", wxLat: 0, wxLon: 0, wxF: false, meet: 0 },
         themes: ["Ocean", "Amber", "Mint", "Violet", "Rose", "Mono", "Color", "FalbaTech"], rgbModes: ["Off", "Follow", "Ambient", "Breathe", "Rainbow"],
         pages: ["EVERYDAY", "CREATIVE", "DESIGN", "SYSTEM", "CUSTOM", "CUSTOM 2"],
         apps: [{ i: 0, name: "Pomodoro", page: 0, hidden: 0 }, { i: 1, name: "Smart Scroll", page: 0, hidden: 0 }, { i: 2, name: "Volume", page: 0, hidden: 0 }, { i: 4, name: "Spotify", page: 0, hidden: 0 },
