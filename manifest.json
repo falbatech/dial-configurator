@@ -1,15 +1,15 @@
 {
   "name": "DIAL FT",
-  "version": "DFTv1.7",
+  "version": "DFTv1.7.1",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "firmware/bootloader.bin?v=DFTv1.7-202612152113", "offset": 0 },
-        { "path": "firmware/partitions.bin?v=DFTv1.7-202612152113", "offset": 32768 },
-        { "path": "firmware/boot_app0.bin?v=DFTv1.7-202612152113", "offset": 57344 },
-        { "path": "firmware/firmware.bin?v=DFTv1.7-202612152113", "offset": 65536 }
+        { "path": "firmware/bootloader.bin?v=DFTv1.7.1-202612252001", "offset": 0 },
+        { "path": "firmware/partitions.bin?v=DFTv1.7.1-202612252001", "offset": 32768 },
+        { "path": "firmware/boot_app0.bin?v=DFTv1.7.1-202612252001", "offset": 57344 },
+        { "path": "firmware/firmware.bin?v=DFTv1.7.1-202612252001", "offset": 65536 }
       ]
     }
   ]
