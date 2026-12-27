@@ -1,6 +1,7 @@
 {
   "name": "DIAL FT",
   "version": "DFTv1.7.1",
+  "helper": { "mac": "1.10.0", "win": "1.3", "linux": "1.5.0" },
   "new_install_prompt_erase": true,
   "builds": [
     {
